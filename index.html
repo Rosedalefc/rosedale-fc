@@ -42,11 +42,59 @@ menuBtn.addEventListener('click',()=>navLinks.classList.toggle('open'));
 navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
 document.getElementById('year').textContent=new Date().getFullYear();
 const form=document.getElementById('registrationForm');
+const status=document.getElementById('formStatus');
+const submitButton=form.querySelector('button[type="submit"]');
+const registrationEndpoint='https://script.google.com/macros/s/AKfycbydILeBSqYHVKy05q5ncoz8zTd2ml9_r5nTjc4V6MK6rrWT8kN3fAjtYQ2KhUs-Qu4y/exec';
+
 form.addEventListener('submit',async event=>{
  event.preventDefault();
- const status=document.getElementById('formStatus');
- status.textContent='The registration form is ready, but the private submission connection has not been configured yet. Please contact the club for now.';
- status.style.color='#f4c542';
+ if(!form.reportValidity()) return;
+ if(submitButton.disabled) return;
+
+ const age=Number(form.elements.age.value);
+ if(!Number.isInteger(age) || age<13 || age>99){
+  status.textContent='Please enter a valid age.';
+  status.style.color='#ffcf70';
+  return;
+ }
+
+ const registration={
+  fullName:form.elements.fullName.value.trim(),
+  phone:form.elements.phone.value.trim(),
+  instagram:form.elements.instagram.value.trim(),
+  age:age,
+  club:form.elements.club.value.trim(),
+  inSchool:form.elements.inSchool.value,
+  working:form.elements.working.value,
+  availability:form.elements.availability.value,
+  borough:form.elements.borough.value
+ };
+
+ submitButton.disabled=true;
+ submitButton.textContent='Submitting...';
+ status.textContent='Sending your registration...';
+ status.style.color='#d2dbea';
+
+ try{
+  // text/plain keeps this a simple cross-origin request while Apps Script
+  // receives the JSON string in e.postData.contents.
+  await fetch(registrationEndpoint,{
+   method:'POST',
+   mode:'no-cors',
+   redirect:'follow',
+   headers:{'Content-Type':'text/plain;charset=UTF-8'},
+   body:JSON.stringify(registration)
+  });
+  status.textContent='Your registration was sent to the Google submission service. This page cannot verify that it was saved, so if you do not receive a response from the club, email FCRosedale.sv@gmail.com.';
+  status.style.color='#f4c542';
+  form.reset();
+ }catch(error){
+  status.textContent='We could not send your registration. Please try again or email FCRosedale.sv@gmail.com.';
+  status.style.color='#ffcf70';
+ }finally{
+  submitButton.disabled=false;
+  submitButton.textContent='Submit registration';
+ }
 });
 </script>
 </body></html>
