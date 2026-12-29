@@ -1,16 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
-<rect width="300" height="300" fill="#0b1012"/>
-<circle cx="150" cy="150" r="132" fill="#f5f5f5"/>
-<circle cx="150" cy="150" r="124" fill="#172d78"/>
-<circle cx="150" cy="150" r="115" fill="none" stroke="#fff" stroke-width="4"/>
-<circle cx="150" cy="150" r="106" fill="#172d78" stroke="#fff" stroke-width="2"/>
-<path d="M150 49 L150 93 M150 50 L184 60 L150 71" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
-<path d="M112 101 Q150 82 188 101 L184 191 Q150 222 116 191Z" fill="#f8f8f8" stroke="#fff" stroke-width="4"/>
-<path d="M128 111 V186 M143 105 V197 M158 105 V197 M173 111 V186" stroke="#172d78" stroke-width="8"/>
-<path d="M109 96 Q150 78 191 96" fill="none" stroke="#fff" stroke-width="4"/>
-<g fill="#fff" font-family="Georgia,serif" font-size="38" text-anchor="middle">
-<text x="75" y="145">♞</text><text x="225" y="145">♞</text>
-</g>
+<circle cx="150" cy="150" r="139" fill="#fff"/>
+<circle cx="150" cy="150" r="132" fill="#172d78"/>
+<circle cx="150" cy="150" r="122" fill="none" stroke="#fff" stroke-width="4"/>
+<circle cx="150" cy="150" r="111" fill="#172d78" stroke="#fff" stroke-width="2"/>
+<path d="M150 43 L150 91 M150 44 L184 56 L150 69" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+<path d="M112 101 Q150 84 188 101 L184 190 Q150 220 116 190Z" fill="#fff" stroke="#fff" stroke-width="3"/>
+<path d="M128 111 V185 M143 106 V196 M158 106 V196 M173 111 V185" stroke="#172d78" stroke-width="8"/>
+<g fill="#fff" font-family="Georgia,serif" font-size="38" text-anchor="middle"><text x="75" y="145">♞</text><text x="225" y="145">♞</text></g>
 <path d="M67 205 Q150 231 233 205 L222 235 Q150 259 78 235Z" fill="#fff" stroke="#172d78" stroke-width="3"/>
-<text x="150" y="231" text-anchor="middle" font-family="Georgia,serif" font-size="19" font-weight="bold" fill="#172d78">NORWOOD UNITED</text>
+<text x="150" y="231" text-anchor="middle" font-family="Georgia,serif" font-size="18" font-weight="bold" fill="#172d78">NORWOOD UNITED</text>
 </svg>
